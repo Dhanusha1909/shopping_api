@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping App</title>
+    <style>
+       .contain{
+        height:auto;
+        width:auto;
+        display: grid;
+        grid-template-columns:1fr 1fr 1fr ;
+        gap:10px;
+       }
+       .container{
+        display:flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+       }
+       .details{
+        display:flex;
+        border-radius:5px;
+        border:2px solid black;
+        width:300px;
+        height:300px;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+       }
+       .details:hover{
+        transform: translateY(5px);
+        border:5px solid black;
+       }
+       .images{
+        width:200px;
+        height:200px;
+        overflow: hidden;
+       }
+       .img{
+        width:100%;
+        height:100%;
+        object-fit: cover;
+       }
+       .price{
+        color:green;
+        font-size: 20px;
+       }
+       .btn{
+        width:100px;
+        height:45px;
+        background-color: green;
+        color:white;
+        border-radius:20px;
+        margin-bottom:5px;
+       }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Shopping app</h2>
+        <div class="contain">
+
+        </div>
+    </div>
+    <script>
+        async function getProduct(){
+            const res=await fetch("https://dummyjson.com/products");
+            const data=await res.json();
+            const contain=document.querySelector(".contain");
+            data.products.forEach(product=>{
+                const details=document.createElement("div");
+                details.className="details";
+
+                const images=document.createElement("div");
+                images.className="images";
+              
+               const img=document.createElement("img");
+               img.className="img";
+               img.src=product.images[0];
+
+               images.appendChild(img);
+               details.appendChild(images);
+
+               const price=document.createElement("h3");
+               price.className="price";
+               price.innerText="RS:"+product.price;
+
+               details.appendChild(price);
+
+            const btn=document.createElement("button");
+            btn.innerText="Add to Cart";
+            btn.className="btn";
+
+            details.appendChild(btn);
+            contain.appendChild(details);
+
+            })
+        }
+        getProduct();
+    </script>
+</body>
+</html>
